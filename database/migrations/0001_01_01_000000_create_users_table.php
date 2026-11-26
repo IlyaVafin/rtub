@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('password');
             $table->date('birthdate');
             $table->string('token')->nullable();
+            $table->boolean('superuser')->default(false);
             $table->string('avatar')->nullable();
             $table->timestamps();
         });

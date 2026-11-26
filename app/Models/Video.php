@@ -8,4 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Video extends Model
 {
     use HasUuids;
+    public function user() {
+        return $this->belongsTo(User::class);
+    }
+
 }
