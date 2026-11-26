@@ -19,6 +19,9 @@ class User extends Authenticatable
     public function videos() {
         return $this->hasMany(Video::class);
     }
+    public function donations() {
+        return $this->hasMany(Video::class);
+    }
     protected function casts(): array
     {
         return [

@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('description')->nullable();
             $table->string('video');
+            $table->unsignedInteger('views')->default(0);
             $table->string('preview');
             $table->foreignId('user_id')->constrained();
             $table->string('status')->default('moderation');
