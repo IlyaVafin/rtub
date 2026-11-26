@@ -49,7 +49,14 @@ class VideoController extends Controller
         $data = $request->validate([
             "name" => "required|string|min:3|max:255",
             "description" => "sometimes|string|min:10",
+            "preview" => "sometimes|image|mimes:png,jpg|max:2560",
+            "video" => "required|file|mimetypes:video/mp4|max:4096",
         ]);
+        $video = Video::create([$data]);
+        $video->withDescription = true;
+        return response()->json([
+            "data" => new VideoResource($video)
+        ], 201);
     }
 
     /**
